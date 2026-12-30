@@ -1,0 +1,74 @@
+{
+  "defaults": {
+    "rig_type": "R15",
+    "body_type": "R15_Blocky",
+    "body_part_ids": 0,
+    "clothing_mode": "classic_2d"
+  },
+  "body_types": {
+    "R15_Blocky": 0,
+    "ROBLOX_Boy": 109,
+    "ROBLOX_Girl": 108,
+    "Man_3_0": 238,
+    "Woman_3_0": 239,
+    "Robloxian_2_0": 311,
+    "Superhero": 299,
+    "Rthro_Male": 321,
+    "Rthro_Female": 337
+  },
+  "saved_cast": {},
+  "saved_cast_example_schema": {
+    "Protagonist": {
+      "role": "Main character",
+      "body_type": "R15_Blocky",
+      "head": 0,
+      "hair": "88023702496756",
+      "face_acc": "",
+      "hat_acc": "",
+      "shirt": 0,
+      "pants": 0,
+      "skin_rgb": [234, 184, 146],
+      "scales": { "H": 1.0, "W": 1.0, "D": 1.0, "Hd": 1.0 },
+      "model_scale": 1.0
+    }
+  },
+  "starter_hairs": {
+    "male": {
+      "M01_White_Messy_Anime": "88023702496756",
+      "M02_Black_Messy_Fluffy": "14892162637",
+      "M03_Curtains_MiddlePart": "9244089488",
+      "M04_Male_WolfCut": "136494089290631",
+      "M05_Spiky_Anime": "99393616522005",
+      "M06_Short_Fade": "114482243484761",
+      "M07_Curly_Fluffy": "117783269358312",
+      "M08_Swept_SidePart": "98490518977183",
+      "M09_Short_Fringe": "102123572829779",
+      "M10_Long_Male_Ponytail": "109189403453267",
+      "M11_Slick_Back": "111026478341210",
+      "M12_Buzz_Cut": "71593230057267"
+    },
+    "female": {
+      "F01_Long_Wavy_Blonde": "119672732322404",
+      "F02_Long_Straight_Bangs": "119884126289715",
+      "F03_Female_WolfCut": "13131021818",
+      "F04_Short_Bob": "84198787669403",
+      "F05_High_Ponytail": "18237513706",
+      "F06_Twin_Tails": "140125711177819",
+      "F07_Messy_Bun": "139799065975836",
+      "F08_Half_Up": "125083272434420",
+      "F09_Curly_Volume": "76461613235817",
+      "F10_Long_Braids": "15729010317",
+      "F11_Shoulder_Layered": "12911991289",
+      "F12_Hime_Cut": "88481744806261"
+    }
+  },
+  "starter_accessories": {
+    "hat_black_cap": "16021414803",
+    "face_glasses": "120298614378899",
+    "neck_silver_chain": "13905362287",
+    "shoulder_cat": "89568214533631",
+    "front_crossbody": "106231554723263",
+    "back_backpack": "138088273921765",
+    "waist_belt_bags": "110989066894532"
+  }
+}

@@ -1,0 +1,174 @@
+{
+ "license": "CC0-1.0 (synthesised by tools/make_sfx_library.py)",
+ "sample_rate": 48000,
+ "tags": {
+  "whoosh": {
+   "files": [
+    "whoosh.wav"
+   ],
+   "duration": 0.55,
+   "bed": false,
+   "gain_db": -10
+  },
+  "whoosh_up": {
+   "files": [
+    "whoosh_up.wav"
+   ],
+   "duration": 0.7,
+   "bed": false,
+   "gain_db": -10
+  },
+  "whoosh_down": {
+   "files": [
+    "whoosh_down.wav"
+   ],
+   "duration": 0.7,
+   "bed": false,
+   "gain_db": -10
+  },
+  "pop": {
+   "files": [
+    "pop.wav"
+   ],
+   "duration": 0.12,
+   "bed": false,
+   "gain_db": -10
+  },
+  "click": {
+   "files": [
+    "click.wav"
+   ],
+   "duration": 0.09,
+   "bed": false,
+   "gain_db": -10
+  },
+  "ding": {
+   "files": [
+    "ding.wav"
+   ],
+   "duration": 1.8,
+   "bed": false,
+   "gain_db": -10
+  },
+  "bell": {
+   "files": [
+    "bell.wav"
+   ],
+   "duration": 3.0,
+   "bed": false,
+   "gain_db": -10
+  },
+  "impact": {
+   "files": [
+    "impact.wav"
+   ],
+   "duration": 0.9,
+   "bed": false,
+   "gain_db": -10
+  },
+  "boom": {
+   "files": [
+    "boom.wav"
+   ],
+   "duration": 2.2,
+   "bed": false,
+   "gain_db": -10
+  },
+  "thud": {
+   "files": [
+    "thud.wav"
+   ],
+   "duration": 0.3,
+   "bed": false,
+   "gain_db": -10
+  },
+  "gasp": {
+   "files": [
+    "gasp.wav"
+   ],
+   "duration": 0.6,
+   "bed": false,
+   "gain_db": -10
+  },
+  "swish": {
+   "files": [
+    "swish.wav"
+   ],
+   "duration": 0.5,
+   "bed": false,
+   "gain_db": -10
+  },
+  "sparkle": {
+   "files": [
+    "sparkle.wav"
+   ],
+   "duration": 1.4,
+   "bed": false,
+   "gain_db": -10
+  },
+  "heartbeat": {
+   "files": [
+    "heartbeat.wav"
+   ],
+   "duration": 1.0,
+   "bed": false,
+   "gain_db": -10
+  },
+  "glitch": {
+   "files": [
+    "glitch.wav"
+   ],
+   "duration": 0.6,
+   "bed": false,
+   "gain_db": -10
+  },
+  "record_scratch": {
+   "files": [
+    "record_scratch.wav"
+   ],
+   "duration": 0.8,
+   "bed": false,
+   "gain_db": -10
+  },
+  "boing": {
+   "files": [
+    "boing.wav"
+   ],
+   "duration": 0.35,
+   "bed": false,
+   "gain_db": -10
+  },
+  "footsteps": {
+   "files": [
+    "footsteps.wav"
+   ],
+   "duration": 1.8,
+   "bed": false,
+   "gain_db": -10
+  },
+  "wind": {
+   "files": [
+    "wind.wav"
+   ],
+   "duration": 12.0,
+   "bed": true,
+   "gain_db": -16
+  },
+  "ambience": {
+   "files": [
+    "ambience.wav"
+   ],
+   "duration": 12.0,
+   "bed": true,
+   "gain_db": -16
+  },
+  "night": {
+   "files": [
+    "night.wav"
+   ],
+   "duration": 12.0,
+   "bed": true,
+   "gain_db": -16
+  }
+ }
+}

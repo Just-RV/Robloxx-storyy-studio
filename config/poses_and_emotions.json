@@ -1,0 +1,129 @@
+{
+  "axes_note": "Verified R15 local axes (limbs along -Y, character facing -Z): Shoulders/Hips +X=forward(-Z), -X=back(+Z), -Z=Left OUT, +Z=Right OUT | Elbows +X=natural forward bend | Knees -X=natural backward bend | Waist/Neck +X=tilt back/look up, -X=lean fwd/look down.",
+  "poses": {
+    "relaxed_idle": {
+      "Root": [0, -6, 0], "Waist": [2, 4, 0], "Neck": [0, 2, -2],
+      "LeftShoulder": [4, 0, -7], "LeftElbow": [14, 0, 0],
+      "RightShoulder": [-2, 0, 9], "RightElbow": [18, 0, 0],
+      "LeftHip": [2, 0, -3], "LeftKnee": [-4, 0, 0], "LeftAnkle": [2, 0, 0],
+      "RightHip": [-4, 0, 4], "RightKnee": [-2, 0, 0], "RightAnkle": [6, 0, 0]
+    },
+    "happy_wave": {
+      "Root": [0, 8, 0], "Waist": [3, -5, 4], "Neck": [4, -3, -8],
+      "LeftShoulder": [-4, 0, -14], "LeftElbow": [22, 0, 0],
+      "RightShoulder": [16, 0, 122], "RightElbow": [10, 0, -14], "RightWrist": [0, 0, -10],
+      "LeftHip": [4, 0, -3], "LeftKnee": [-6, 0, 0], "LeftAnkle": [2, 0, 0],
+      "RightHip": [-4, 0, 5], "RightKnee": [-4, 0, 0], "RightAnkle": [8, 0, 0]
+    },
+    "talking_explain": {
+      "Root": [0, -10, 0], "Waist": [-7, 8, 0], "Neck": [5, 4, 3],
+      "LeftShoulder": [38, 12, -16], "LeftElbow": [58, -10, 18], "LeftWrist": [-12, 0, -15],
+      "RightShoulder": [48, -10, 22], "RightElbow": [46, 12, -12], "RightWrist": [-10, 0, 14],
+      "LeftHip": [6, 0, -4], "LeftKnee": [-6, 0, 0],
+      "RightHip": [-8, 0, 4], "RightKnee": [-4, 0, 0], "RightAnkle": [12, 0, 0]
+    },
+    "arms_crossed": {
+      "Root": [0, 8, 0], "Waist": [4, -5, 0], "Neck": [6, -3, -4],
+      "LeftShoulder": [54, 8, 8], "LeftElbow": [12, 0, 96],
+      "RightShoulder": [66, -10, -8], "RightElbow": [18, 0, -96],
+      "LeftHip": [2, 0, -5], "LeftKnee": [-2, 0, 0],
+      "RightHip": [-6, 0, 6], "RightKnee": [-2, 0, 0], "RightAnkle": [8, 0, 0]
+    },
+    "pointing_accuse": {
+      "Root": [0, -12, 0], "Waist": [-10, -16, 0], "Neck": [8, 22, 0],
+      "LeftShoulder": [-6, 0, -18], "LeftElbow": [22, 0, 0],
+      "RightShoulder": [90, 0, 0], "RightElbow": [0, 0, 0],
+      "LeftHip": [-16, 0, -6], "LeftKnee": [-10, 0, 0], "LeftAnkle": [26, 0, 0],
+      "RightHip": [22, 0, 6], "RightKnee": [-22, 0, 0]
+    },
+    "shrug_confused": {
+      "Waist": [4, 0, 2], "Neck": [2, 4, -13],
+      "LeftShoulder": [20, -10, -46], "LeftElbow": [34, 0, -34], "LeftWrist": [-12, 0, -20],
+      "RightShoulder": [20, 10, 46], "RightElbow": [34, 0, 34], "RightWrist": [-12, 0, 20],
+      "LeftHip": [2, 0, -5], "LeftKnee": [-6, 0, 0], "LeftAnkle": [4, 0, 0],
+      "RightHip": [2, 0, 5], "RightKnee": [-6, 0, 0], "RightAnkle": [4, 0, 0]
+    },
+    "shocked_recoil": {
+      "Root": [0, 4, 0], "Waist": [18, 0, 0], "Neck": [-6, 0, 0],
+      "LeftShoulder": [78, 0, -24], "LeftElbow": [58, 0, 24], "LeftWrist": [-18, 0, 0],
+      "RightShoulder": [78, 0, 24], "RightElbow": [58, 0, -24], "RightWrist": [-18, 0, 0],
+      "LeftHip": [18, 0, -8], "LeftKnee": [-32, 0, 0], "LeftAnkle": [14, 0, 0],
+      "RightHip": [-12, 0, 8], "RightKnee": [-18, 0, 0], "RightAnkle": [30, 0, 0]
+    },
+    "angry_clench": {
+      "Waist": [-16, 0, 0], "Neck": [10, 0, 0],
+      "LeftShoulder": [22, 0, -28], "LeftElbow": [64, 0, 26],
+      "RightShoulder": [22, 0, 28], "RightElbow": [64, 0, -26],
+      "LeftHip": [14, 0, -10], "LeftKnee": [-24, 0, 0], "LeftAnkle": [10, 0, 0],
+      "RightHip": [-6, 0, 10], "RightKnee": [-14, 0, 0], "RightAnkle": [20, 0, 0]
+    },
+    "sad_slump": {
+      "Waist": [-20, 0, 0], "Neck": [-12, 0, 4],
+      "LeftShoulder": [14, 0, 4], "LeftElbow": [18, 0, 0],
+      "RightShoulder": [14, 0, -4], "RightElbow": [18, 0, 0],
+      "LeftHip": [6, 0, -3], "LeftKnee": [-10, 0, 0], "LeftAnkle": [4, 0, 0],
+      "RightHip": [2, 0, 3], "RightKnee": [-8, 0, 0], "RightAnkle": [6, 0, 0]
+    },
+    "thinking_chin": {
+      "Root": [0, -8, 0], "Waist": [-4, 6, 2], "Neck": [4, 4, -8],
+      "LeftShoulder": [54, 10, 8], "LeftElbow": [12, 0, 92],
+      "RightShoulder": [78, -10, -14], "RightElbow": [92, 0, -34], "RightWrist": [8, 0, 0],
+      "LeftHip": [4, 0, -4], "LeftKnee": [-6, 0, 0], "LeftAnkle": [2, 0, 0],
+      "RightHip": [-4, 0, 5], "RightKnee": [-2, 0, 0], "RightAnkle": [6, 0, 0]
+    },
+    "facepalm_cringe": {
+      "Root": [0, 10, 0], "Waist": [-12, -4, -3], "Neck": [-18, -8, 6],
+      "LeftShoulder": [-6, 0, -16], "LeftElbow": [22, 0, 0],
+      "RightShoulder": [96, -10, -12], "RightElbow": [88, 0, -24], "RightWrist": [10, 0, 0],
+      "LeftHip": [4, 0, -4], "LeftKnee": [-8, 0, 0], "LeftAnkle": [4, 0, 0],
+      "RightHip": [-4, 0, 5], "RightKnee": [-4, 0, 0], "RightAnkle": [8, 0, 0]
+    },
+    "sitting_relaxed": {
+      "Waist": [-4, 0, 0], "Neck": [2, 4, 0],
+      "LeftShoulder": [38, 0, -12], "LeftElbow": [34, 0, 14], "LeftWrist": [-8, 0, 0],
+      "RightShoulder": [38, 0, 12], "RightElbow": [34, 0, -14], "RightWrist": [-8, 0, 0],
+      "LeftHip": [88, 0, -6], "LeftKnee": [-86, 0, 0], "LeftAnkle": [-2, 0, 0],
+      "RightHip": [88, 0, 6], "RightKnee": [-86, 0, 0], "RightAnkle": [-2, 0, 0]
+    },
+    "victory_flex": {
+      "LeftShoulder": [25, 0, -105], "LeftElbow": [55, 0, 18],
+      "RightShoulder": [25, 0, 105], "RightElbow": [55, 0, -18]
+    },
+    "cheer": {
+      "LeftShoulder": [20, 0, -130], "LeftElbow": [15, 0, 0],
+      "RightShoulder": [20, 0, 130], "RightElbow": [15, 0, 0]
+    },
+    "kneel_mic": {
+      "RightHip": [82, 0, 4], "RightKnee": [-88, 0, 0],
+      "LeftHip": [-12, 0, -4], "LeftKnee": [-82, 0, 0],
+      "RightShoulder": [78, 0, 6], "RightElbow": [18, 0, 0]
+    },
+    "griddy_mid": {
+      "Waist": [-6, 8, 0],
+      "LeftShoulder": [70, 0, -18], "LeftElbow": [62, 0, 16],
+      "RightShoulder": [14, 0, 18], "RightElbow": [62, 0, -16],
+      "LeftHip": [32, 0, -4], "LeftKnee": [-10, 0, 0],
+      "RightHip": [-32, 0, 4], "RightKnee": [-46, 0, 0]
+    },
+    "trip_faceplant": {
+      "LeftShoulder": [110, 0, -28], "LeftElbow": [20, 0, 0],
+      "RightShoulder": [110, 0, 28], "RightElbow": [20, 0, 0],
+      "LeftHip": [-12, 0, -6], "LeftKnee": [-18, 0, 0],
+      "RightHip": [10, 0, 6], "RightKnee": [-28, 0, 0]
+    }
+  },
+  "emotions": {
+    "neutral": {},
+    "smile": { "LeftLipCornerPuller": 1.0, "RightLipCornerPuller": 1.0, "LeftCheekRaiser": 0.7, "RightCheekRaiser": 0.7, "JawDrop": 0.25, "LeftInnerBrowRaiser": 0.35, "RightInnerBrowRaiser": 0.35, "LeftOuterBrowRaiser": 0.35, "RightOuterBrowRaiser": 0.35, "LeftDimpler": 0.45, "RightDimpler": 0.45 },
+    "talking": { "JawDrop": 0.65, "LeftLowerLipDepressor": 0.45, "RightLowerLipDepressor": 0.45, "LeftLipCornerPuller": 0.45, "RightLipCornerPuller": 0.45, "LeftInnerBrowRaiser": 0.45, "RightInnerBrowRaiser": 0.45, "LeftOuterBrowRaiser": 0.3, "RightOuterBrowRaiser": 0.3 },
+    "smug": { "LeftBrowLowerer": 0.8, "RightInnerBrowRaiser": 0.6, "RightOuterBrowRaiser": 0.9, "RightLipCornerPuller": 0.85, "LeftLipStretcher": 0.3, "LeftEyeClosed": 0.32, "RightEyeClosed": 0.1, "EyesLookRight": 0.3 },
+    "accusing": { "LeftBrowLowerer": 1.0, "RightBrowLowerer": 1.0, "Corrugator": 1.0, "JawDrop": 0.75, "LeftUpperLipRaiser": 0.65, "RightUpperLipRaiser": 0.65, "LeftLowerLipDepressor": 0.55, "RightLowerLipDepressor": 0.55, "LeftNoseWrinkler": 0.65, "RightNoseWrinkler": 0.65 },
+    "confused": { "LeftBrowLowerer": 0.65, "RightInnerBrowRaiser": 0.95, "RightOuterBrowRaiser": 0.75, "MouthLeft": 0.55, "Pucker": 0.45, "JawDrop": 0.2, "EyesLookUp": 0.35 },
+    "shocked": { "LeftInnerBrowRaiser": 1.0, "RightInnerBrowRaiser": 1.0, "LeftOuterBrowRaiser": 1.0, "RightOuterBrowRaiser": 1.0, "JawDrop": 1.0, "LeftLowerLipDepressor": 0.8, "RightLowerLipDepressor": 0.8, "LeftUpperLipRaiser": 0.4, "RightUpperLipRaiser": 0.4, "LeftLipStretcher": 0.6, "RightLipStretcher": 0.6 },
+    "angry": { "LeftBrowLowerer": 1.0, "RightBrowLowerer": 1.0, "Corrugator": 1.0, "LeftNoseWrinkler": 0.85, "RightNoseWrinkler": 0.85, "LeftUpperLipRaiser": 0.8, "RightUpperLipRaiser": 0.8, "LeftLowerLipDepressor": 0.5, "RightLowerLipDepressor": 0.5, "LeftLipStretcher": 0.65, "RightLipStretcher": 0.65, "JawDrop": 0.45, "LeftEyeClosed": 0.32, "RightEyeClosed": 0.32 },
+    "sad": { "LeftInnerBrowRaiser": 1.0, "RightInnerBrowRaiser": 1.0, "LeftBrowLowerer": 0.2, "RightBrowLowerer": 0.2, "LeftLowerLipDepressor": 0.85, "RightLowerLipDepressor": 0.85, "ChinRaiser": 0.85, "LipPresser": 0.35, "EyesLookDown": 0.7, "LeftEyeClosed": 0.42, "RightEyeClosed": 0.42 },
+    "thinking": { "LeftInnerBrowRaiser": 0.25, "RightInnerBrowRaiser": 0.8, "LeftBrowLowerer": 0.65, "RightOuterBrowRaiser": 0.6, "EyesLookUp": 0.65, "EyesLookLeft": 0.35, "Pucker": 0.45, "MouthRight": 0.35, "LipPresser": 0.25 },
+    "cringe": { "LeftEyeClosed": 1.0, "RightEyeClosed": 1.0, "LeftBrowLowerer": 1.0, "RightBrowLowerer": 1.0, "Corrugator": 1.0, "LeftNoseWrinkler": 0.85, "RightNoseWrinkler": 0.85, "LeftLipStretcher": 0.75, "RightLipStretcher": 0.75, "ChinRaiser": 0.55, "JawDrop": 0.22 },
+    "focused": { "LeftLipCornerPuller": 0.22, "RightLipCornerPuller": 0.22, "LeftBrowLowerer": 0.2, "RightBrowLowerer": 0.2, "LipsTogether": 0.4 }
+  }
+}
