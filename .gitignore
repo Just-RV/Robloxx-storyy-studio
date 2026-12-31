@@ -1,0 +1,14 @@
+# Generated reels & local inputs (keep folder placeholders)
+reels/*
+!reels/.gitkeep
+input/*
+!input/README.txt
+
+# Build / packaging & Python cache
+dist/
+*.zip
+tools/__pycache__/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

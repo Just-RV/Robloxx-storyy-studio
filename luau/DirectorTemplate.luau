@@ -1,6 +1,11 @@
 -- DirectorTemplate.luau — Clone into StarterPlayer.StarterPlayerScripts as a LocalScript per reel.
--- Implements: zero in-Studio UI/captions/music, Magenta(1.0s)->Black(0.4s) sync cover,
+-- Implements: zero in-Studio UI/captions/music, Magenta(0.8s+1.2s)->Black(0.4s) sync cover,
 -- 90-degree vertical camera roll, hideAll() on every shot cut, balanced lighting moods, DONE run=<id>.
+-- Before Play capture in Edit mode:
+--   1. Set Workspace.StreamingEnabled = false (and use :WaitForChild on nested props parked at Y = -500).
+--   2. Set Locked = true on all Workspace.ReelSets parts to prevent accidental drags.
+--   3. If coloring R15 limbs directly, call RigKit.applyOutfitColors(model, outfit) on Play start
+--      (destroys BodyColors so Humanoid never reverts outfits to skin color).
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local StarterGui = game:GetService("StarterGui")
@@ -100,7 +105,8 @@ hideAll()
 setLightMood("day")
 setCamVertical(Vector3.new(0, 5, -5), Vector3.new(0, 4.5, -15), 40, 0)
 
-task.wait(1.0)
+task.wait(0.8)
+task.wait(1.2)
 cover.BackgroundColor3 = Color3.new(0, 0, 0)
 task.wait(0.4)
 cover.Visible = false

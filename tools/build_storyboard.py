@@ -63,7 +63,7 @@ def ffprobe_size(video_path: Path) -> tuple[int, int, float]:
     return int(st["width"]), int(st["height"]), float(info["format"]["duration"])
 
 
-def detect_start_and_crop(raw_path: Path, max_scan: float = 45.0, bottom_inset: int = 36) -> tuple[float, str, str]:
+def detect_start_and_crop(raw_path: Path, max_scan: float = 120.0, bottom_inset: int = 36) -> tuple[float, str, str]:
     vid_w, vid_h, vid_dur = ffprobe_size(raw_path)
     scan_s = min(max_scan, vid_dur)
     sw = 192
@@ -325,7 +325,7 @@ def main() -> None:
     ap.add_argument("--crop", default=None, help="Manual crop W:H:X:Y")
     ap.add_argument("--rotate", choices=["ccw", "cw"], default="ccw")
     ap.add_argument("--bottom-inset", type=int, default=36, help="Pixels trimmed from bottom to remove Command Bar hint")
-    ap.add_argument("--max-scan", type=float, default=45.0)
+    ap.add_argument("--max-scan", type=float, default=120.0)
     args = ap.parse_args()
 
     reel_dir = Path(args.reel_dir).resolve()

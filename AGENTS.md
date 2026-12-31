@@ -43,16 +43,16 @@ Run shell commands from inside `Roblox-storyys-studio/`.
    ```
    Review `02_plan/transcript_timestamps.json`, fix misheard words/slang (comma-numbers auto-merge), and note characters/locations.
 3. **GATE 1 — Production Setup Questions:** Ask Q1–Q3 above. If tempo is `1.15x`, re-run `transcribe.py --speed 1.15`. Save `02_plan/production_brief.json`.
-4. **Shot Plan (`02_plan/`):** Write `shot_plan.md` and `shots.json` (`1.5–3.5s` per shot, visual hook in first `1.5s`, SFX tags from `assets/sfx/sfx_manifest.json`, color-coded `speakerColor`).
+4. **Shot Plan (`02_plan/`):** Write `shot_plan.md` and `shots.json` as a **top-level JSON array** (`[{"n", "start", "end", "line", "sfxTag", "sfxAt", "speakerColor"}]`; `1.5–3.5s` per shot, visual hook in first `1.5s`, SFX tags from `assets/sfx/sfx_manifest.json`).
 5. **Build / Stage Sets & Cast (`03_studio/`):**
    - Custom Blender PBR sets/props → build/export live via **`blender_blender` MCP** + `blender` skill (never headless scripts).
    - Studio sets & cast → stage/spawn live via **`Roblox_Studio` MCP** using `luau/RigKit.luau` + `config/cast_library.json`.
    - If either MCP is unreachable, **stop and ask the user to connect it**.
 6. **Director & Edit-Mode Proofs (`03_studio/edit_proofs/`):** Build `install_director.luau` from `luau/DirectorTemplate.luau` + `luau/RigKit.luau`. Capture & visually inspect 4–6 Edit-mode proof stills (`screen_capture` with explicit `camera_position` + `look_at_position`) before recording.
-7. **Raw 60 fps Capture (`04_raw/`):** Set `workspace:SetAttribute("ReelRun", "<name>_run1")`, restore `day` lighting + `Fixed` camera, focus Studio, start recorder, run Play via `Roblox_Studio` MCP until `DONE run=<id>` (0 errors), stop Play & stop recorder, save console log to `04_raw/console.txt`:
+7. **Raw 60 fps Capture (`04_raw/`):** Set `workspace:SetAttribute("ReelRun", "<name>_run1")`, ensure `Workspace.StreamingEnabled = false`, restore `day` lighting + `Fixed` camera, focus Studio, start recorder (`--max <dur+90>` to cover Play load time), run Play via `Roblox_Studio` MCP until `DONE run=<id>` (0 errors), stop Play & stop recorder, save console log to `04_raw/console.txt`:
    ```powershell
    powershell -NoProfile -ExecutionPolicy Bypass -File tools\focus_studio.ps1
-   node tools\record_studio.mjs reels\<name>\04_raw\raw_studio_capture.mp4 --stop-file reels\<name>\04_raw\STOP_RECORDING --max <dur+45> --fps 60
+   node tools\record_studio.mjs reels\<name>\04_raw\raw_studio_capture.mp4 --stop-file reels\<name>\04_raw\STOP_RECORDING --max <dur+90> --fps 60
    ```
 8. **GATE 2 — Visual Storyboard Approval (`05_storyboard/`):**
    ```powershell
@@ -70,6 +70,7 @@ Full details in `references/studio-tech-guide.md` and `references/blender-to-stu
 - **R15 local axes (limbs `-Y`, facing `-Z`):** Shoulders/Hips **`+X` forward**, Elbows **`+X` bend**, Knees **`-X` bend** (never invert!).
 - **Posing:** BFS `AnimationConstraint` solve from `HumanoidRootPart` (`maxGap = 0.0000`), always sync `joint.Transform = off`, and always call **`hideAll()` on every shot transition**.
 - **Faces & hygiene:** Dynamic `FaceControls` (omit non-existent `LeftLipCornerDepressor` / `RightLipCornerDepressor`), strip all `BaseScript` descendants, disable default Roblox nameplates, free assets only, **never publish the place**.
-- **Sets & lighting:** `SurfaceGui.Face = Enum.NormalId.Back` for `+Z` parts; lift custom floors **`>= +0.08` studs above `Baseplate`**; balanced lighting (`day`: `Brightness=0.90, ExposureCompensation=-0.85`; `purple`: **`ClockTime=17.3`**, never `19.6`).
-- **Upright 9:16 overhead badges:** `Size=(220,220)`, `StudsOffset=Vector3.zero`, `StudsOffsetWorldSpace=(0,2.05,0)`, centered `Pill` with **`Rotation=90`**.
+- **Sets, replication & lighting:** `SurfaceGui.Face = Enum.NormalId.Back` for `+Z` parts; lift custom floors **`>= +0.08` studs above `Baseplate`**; set **`Workspace.StreamingEnabled = false`** and use `:WaitForChild(...)` for nested props parked at `Y = -500`; set **`Locked = true`** on all `Workspace.ReelSets` parts to prevent accidental Studio drags; balanced lighting (`day`: `Brightness=0.90, ExposureCompensation=-0.85`; `purple`: **`ClockTime=17.3`**, never `19.6`).
+- **Direct outfit colors:** Destroy `BodyColors` and call `RigKit.applyOutfitColors(model, outfit)` (in Edit & Play start) when coloring R15 limbs directly so `Humanoid` never reverts outfits to skin color.
+- **Upright 9:16 overhead badges:** World-stud `BillboardGui.Size=UDim2.fromScale(3.8,3.8)`, `StudsOffset=Vector3.zero`, `StudsOffsetWorldSpace=(0,2.25,0)`, centered `Pill` with `Size=UDim2.fromScale(0.92,0.28)` and **`Rotation=0`**.
 - **Audio & UI:** Zero captions, titles, or music inside Roblox Studio. Never auto-generate TTS unless asked. Default mastering is `-14 LUFS`.

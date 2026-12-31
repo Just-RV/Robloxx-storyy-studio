@@ -42,7 +42,7 @@ Character limbs hang along **`-Y`**, character faces **`-Z`**:
 - **Prevent z-fighting:** Lift custom floors at least **`+0.08` studs above `Baseplate`**.
 - **`SurfaceGui` facing camera:** On unrotated parts facing `+Z`, set `SurfaceGui.Face = Enum.NormalId.Back`.
 - **Edit-mode proof stills:** Always pass explicit `camera_position` and `look_at_position` to `screen_capture` so it frames the actual set instead of empty `Baseplate`.
-- **Hygiene:** Strip all `BaseScript` descendants from spawned/inserted models; disable default nameplates (`DisplayDistanceType = None`, `HealthDisplayType = AlwaysOff`, `DisplayName = ""`).
+- **Hygiene:** Strip all `BaseScript` descendants from spawned/inserted models; disable default nameplates (`DisplayDistanceType = None`, `HealthDisplayType = AlwaysOff`, `DisplayName = ""`). Set `Workspace.StreamingEnabled = false`, use `:WaitForChild(...)` for nested props parked at `Y = -500`, and lock set parts (`Locked = true`) so accidental drags cannot move sets. Destroy `BodyColors` + call `RigKit.applyOutfitColors(model, outfit)` when coloring R15 limbs directly.
 
 ## 5. Balanced Lighting Presets (Prevents Blowout)
 Match `luau/DirectorTemplate.luau`:
@@ -56,13 +56,14 @@ Match `luau/DirectorTemplate.luau`:
 
 ## 6. 9:16 Vertical Camera & Upright Overhead Badges
 - **Camera roll:** `CFrame.lookAt(pos, target, up) * CFrame.Angles(0, 0, math.rad(90 + dutchDeg))`
-- **Overhead `BillboardGui` badge math** (stays horizontal & directly above head after ffmpeg `transpose=2` 90° CCW rotation):
-  - `BillboardGui.Size = UDim2.fromOffset(220, 220)` (square container)
+- **Overhead `BillboardGui` badge math** (world-scaled, stays horizontal & directly above head after 90° camera roll + ffmpeg `transpose=2`):
+  - `BillboardGui.Size = UDim2.fromScale(3.8, 3.8)` (world studs — scales naturally at every camera distance)
   - `StudsOffset = Vector3.zero`
-  - `StudsOffsetWorldSpace = Vector3.new(0, 2.05, 0)` (world `+Y`)
+  - `StudsOffsetWorldSpace = Vector3.new(0, 2.25, 0)` (world `+Y`, clears hair/hats)
   - `Pill.AnchorPoint = Vector2.new(0.5, 0.5)`
   - `Pill.Position = UDim2.fromScale(0.5, 0.5)`
-  - `Pill.Size = UDim2.fromOffset(186, 52)`
-  - **`Pill.Rotation = 90`** (counter-rotates 90° CW)
-- **Capture crop:** `tools/build_storyboard.py` defaults to `--bottom-inset 36` to strip Roblox Studio's bottom Command Bar hint sliver (`Ctrl+Up/Down for History`).
-- **Sync cover:** Full-screen `Magenta (1.0s) → Black (0.4s) → Hidden` + `print("DONE run=" .. runId)`.
+  - `Pill.Size = UDim2.fromScale(0.92, 0.28)`
+  - **`Pill.Rotation = 0`** (world-scaled `BillboardGui` aligns to world-up)
+- **Capture crop & sync:** `tools/build_storyboard.py` defaults to `--bottom-inset 36` (strips Roblox Studio's bottom Command Bar hint sliver) and `--max-scan 120.0`.
+- **Sync cover:** Full-screen `Magenta (0.8s + 1.2s) → Black (0.4s) → Hidden` + `print("DONE run=" .. runId)`. Pass `--max <dur+90>` to `record_studio.mjs`.
+- **`shots.json` schema:** Top-level JSON array: `[{"n": 1, "start": 0.0, "end": 2.55, "line": "...", "sfxTag": "sparkle", "sfxAt": 0.6, "speakerColor": "#FFFFFF"}]`.

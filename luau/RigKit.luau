@@ -46,14 +46,15 @@ function RigKit.attachOverheadBadge(model, initialText, borderColor, worldOffset
 	if not head then return nil end
 	local old = head:FindFirstChild("AuraBadge")
 	if old then old:Destroy() end
-	-- Square container + StudsOffsetWorldSpace + Pill.Rotation=90 keeps text
-	-- 100% horizontal & directly above the head after ffmpeg's 90 deg CCW rotation!
+	-- World-stud container + StudsOffsetWorldSpace + Pill.Rotation=0 keeps text
+	-- 100% horizontal, crisp, and scaled naturally at every camera distance
+	-- after 90 deg camera roll + ffmpeg transpose=2 rotation!
 	local bb = Instance.new("BillboardGui")
 	bb.Name = "AuraBadge"
 	bb.Adornee = head
-	bb.Size = UDim2.fromOffset(220, 220)
+	bb.Size = UDim2.fromScale(3.8, 3.8)
 	bb.StudsOffset = Vector3.zero
-	bb.StudsOffsetWorldSpace = Vector3.new(0, worldOffsetY or 2.05, 0)
+	bb.StudsOffsetWorldSpace = Vector3.new(0, worldOffsetY or 2.25, 0)
 	bb.AlwaysOnTop = false
 	bb.MaxDistance = 95
 	bb.Enabled = false
@@ -63,10 +64,10 @@ function RigKit.attachOverheadBadge(model, initialText, borderColor, worldOffset
 	pill.Name = "Pill"
 	pill.AnchorPoint = Vector2.new(0.5, 0.5)
 	pill.Position = UDim2.fromScale(0.5, 0.5)
-	pill.Size = UDim2.fromOffset(186, 52)
-	pill.Rotation = 90
+	pill.Size = UDim2.fromScale(0.92, 0.28)
+	pill.Rotation = 0
 	pill.BackgroundColor3 = Color3.fromRGB(14, 16, 24)
-	pill.BackgroundTransparency = 0.12
+	pill.BackgroundTransparency = 0.08
 	pill.BorderSizePixel = 0
 	pill.Parent = bb
 
@@ -76,14 +77,14 @@ function RigKit.attachOverheadBadge(model, initialText, borderColor, worldOffset
 
 	local stroke = Instance.new("UIStroke")
 	stroke.Name = "Border"
-	stroke.Thickness = 4
+	stroke.Thickness = 3
 	stroke.Color = borderColor or Color3.fromRGB(255, 215, 75)
 	stroke.Parent = pill
 
 	local txt = Instance.new("TextLabel")
 	txt.Name = "AuraText"
-	txt.Size = UDim2.new(0.90, 0, 0.80, 0)
-	txt.Position = UDim2.new(0.05, 0, 0.10, 0)
+	txt.Size = UDim2.fromScale(0.88, 0.78)
+	txt.Position = UDim2.fromScale(0.06, 0.11)
 	txt.BackgroundTransparency = 1
 	txt.Font = Enum.Font.GothamBlack
 	txt.TextScaled = true
@@ -177,6 +178,25 @@ function RigKit.setBadge(r, show, text, col)
 	end
 end
 
+function RigKit.applyOutfitColors(model, outfit)
+	if not model or not outfit then return end
+	-- Destroy BodyColors so Humanoid does not revert direct part colors on Play start
+	local bc = model:FindFirstChildOfClass("BodyColors")
+	if bc then bc:Destroy() end
+	local function setCol(partNames, col)
+		if not col then return end
+		for _, pn in ipairs(partNames) do
+			local p = model:FindFirstChild(pn)
+			if p and p:IsA("BasePart") then p.Color = col end
+		end
+	end
+	setCol({ "Head", "LeftHand", "RightHand" }, outfit.skin)
+	setCol({ "UpperTorso" }, outfit.shirt)
+	setCol({ "LeftUpperArm", "RightUpperArm", "LeftLowerArm", "RightLowerArm" }, outfit.sleeve or outfit.shirt)
+	setCol({ "LowerTorso", "LeftUpperLeg", "RightUpperLeg", "LeftLowerLeg", "RightLowerLeg" }, outfit.pants)
+	setCol({ "LeftFoot", "RightFoot" }, outfit.shoe)
+end
+
 function RigKit.spawnBlockyActor(spec, parent)
 	local desc = Instance.new("HumanoidDescription")
 	local skin = Color3.fromRGB(spec.skin_rgb[1], spec.skin_rgb[2], spec.skin_rgb[3])
@@ -208,6 +228,7 @@ function RigKit.spawnBlockyActor(spec, parent)
 		hum.HealthDisplayType = Enum.HumanoidHealthDisplayType.AlwaysOff
 		hum.DisplayName = ""
 	end
+	if spec.outfit then RigKit.applyOutfitColors(model, spec.outfit) end
 	if spec.model_scale and spec.model_scale ~= 1.0 then model:ScaleTo(spec.model_scale) end
 	model.Parent = parent
 	return model
